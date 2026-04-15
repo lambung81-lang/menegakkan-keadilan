@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keadilan Dalam Terang Iman</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Baloo+2:wght@500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: 'Nunito', sans-serif; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes slide-up {
+      0% { transform: translateY(30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-3deg); }
+      75% { transform: rotate(3deg); }
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(60px) rotate(360deg); opacity: 0; }
+    }
+    .anim-float { animation: float 3s ease-in-out infinite; }
+    .anim-pop { animation: pop-in 0.5s ease-out forwards; }
+    .anim-slide { animation: slide-up 0.6s ease-out forwards; }
+    .anim-wiggle:hover { animation: wiggle 0.4s ease-in-out; }
+
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px) scale(1.02); }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px; height: 8px; border-radius: 2px;
+      animation: confetti-fall 1.5s ease-out forwards;
+    }
+
+    .progress-fill { transition: width 0.8s ease; }
+    .btn-bounce:active { transform: scale(0.95); }
+
+    .quiz-option {
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 3px solid transparent;
+    }
+    .quiz-option:hover { transform: scale(1.03); }
+    .quiz-option.selected { border-color: #f59e0b; background: #fffbeb; }
+    .quiz-option.correct { border-color: #10b981; background: #d1fae5; }
+    .quiz-option.wrong { border-color: #ef4444; background: #fee2e2; }
+
+    .tab-btn { transition: all 0.3s ease; position: relative; }
+    .tab-btn.active::after {
+      content: ''; position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%);
+      width: 6px; height: 6px; border-radius: 50%;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 30%, #dbeafe 60%, #d1fae5 100%);"><!-- NAVIGATION -->
+   <nav id="navbar" class="sticky top-0 z-50 backdrop-blur-md bg-white/70 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-2"><span class="text-3xl anim-float">⚖️</span>
+      <h1 id="nav-title" class="text-lg font-extrabold" style="font-family:'Baloo 2',cursive; color:#7c3aed;">Keadilan Dalam Terang Iman</h1>
+     </div>
+     <div id="score-badge" class="flex items-center gap-1 px-3 py-1 rounded-full text-sm font-bold" style="background:#fef3c7; color:#d97706;">
+      ⭐ <span id="total-stars">0</span>
+     </div>
+    </div>
+   </nav><!-- TAB BAR -->
+   <div class="max-w-4xl mx-auto px-4 mt-4">
+    <div class="flex gap-2 overflow-x-auto pb-2" id="tab-bar"><button onclick="switchTab('home')" class="tab-btn active flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold shadow-sm" data-tab="home" style="background:#7c3aed; color:white;"> <i data-lucide="home" style="width:16px;height:16px;"></i> Beranda </button> <button onclick="switchTab('materi')" class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold shadow-sm bg-white" data-tab="materi" style="color:#6b7280;"> <i data-lucide="book-open" style="width:16px;height:16px;"></i> Materi </button> <button onclick="switchTab('cerita')" class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold shadow-sm bg-white" data-tab="cerita" style="color:#6b7280;"> <i data-lucide="message-circle" style="width:16px;height:16px;"></i> Cerita </button> <button onclick="switchTab('kuis')" class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold shadow-sm bg-white" data-tab="kuis" style="color:#6b7280;"> <i data-lucide="help-circle" style="width:16px;height:16px;"></i> Kuis </button> <button onclick="switchTab('aksi')" class="tab-btn flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold shadow-sm bg-white" data-tab="aksi" style="color:#6b7280;"> <i data-lucide="heart" style="width:16px;height:16px;"></i> Aksi Nyata </button>
+    </div>
+   </div><!-- CONTENT AREA -->
+   <div class="max-w-4xl mx-auto px-4 py-6" id="content-area"><!-- HOME TAB -->
+    <div id="tab-home" class="tab-content">
+     <div class="text-center mb-8 anim-slide">
+      <div class="text-6xl mb-4">
+       🕊️⚖️✨
+      </div>
+      <h2 id="main-title" class="text-3xl font-black mb-2" style="font-family:'Baloo 2',cursive; color:#7c3aed;">Menegakkan Keadilan</h2>
+      <p id="welcome-msg" class="text-base font-semibold" style="color:#6b7280;">Belajar tentang keadilan dalam terang iman Katolik bersama-sama! 🌟</p>
+     </div><!-- Feature Cards -->
+     <div class="grid grid-cols-2 gap-4 mb-6">
+      <div onclick="switchTab('materi')" class="card-hover anim-wiggle cursor-pointer rounded-2xl p-5 shadow-lg text-center" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa); animation-delay:0.1s;">
+       <div class="text-4xl mb-2">
+        📖
+       </div>
+       <h3 class="font-extrabold text-white text-sm">Materi Seru</h3>
+       <p class="text-xs mt-1" style="color:#e9d5ff;">4 topik menarik</p>
+      </div>
+      <div onclick="switchTab('cerita')" class="card-hover anim-wiggle cursor-pointer rounded-2xl p-5 shadow-lg text-center" style="background:linear-gradient(135deg,#f59e0b,#fbbf24); animation-delay:0.2s;">
+       <div class="text-4xl mb-2">
+        📜
+       </div>
+       <h3 class="font-extrabold text-white text-sm">Cerita Alkitab</h3>
+       <p class="text-xs mt-1" style="color:#fef3c7;">Kisah inspiratif</p>
+      </div>
+      <div onclick="switchTab('kuis')" class="card-hover anim-wiggle cursor-pointer rounded-2xl p-5 shadow-lg text-center" style="background:linear-gradient(135deg,#10b981,#34d399); animation-delay:0.3s;">
+       <div class="text-4xl mb-2">
+        🧠
+       </div>
+       <h3 class="font-extrabold text-white text-sm">Kuis Interaktif</h3>
+       <p class="text-xs mt-1" style="color:#d1fae5;">Uji pemahamanmu</p>
+      </div>
+      <div onclick="switchTab('aksi')" class="card-hover anim-wiggle cursor-pointer rounded-2xl p-5 shadow-lg text-center" style="background:linear-gradient(135deg,#ec4899,#f472b6); animation-delay:0.4s;">
+       <div class="text-4xl mb-2">
+        💪
+       </div>
+       <h3 class="font-extrabold text-white text-sm">Aksi Nyata</h3>
+       <p class="text-xs mt-1" style="color:#fce7f3;">Praktik keadilan</p>
+      </div>
+     </div><!-- Ayat Hari Ini -->
+     <div class="rounded-2xl p-5 shadow-lg" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
+      <div class="flex items-center gap-2 mb-3"><span class="text-2xl">✝️</span>
+       <h3 class="font-bold text-amber-300 text-sm">Ayat Hari Ini</h3>
+      </div>
+      <p class="text-white text-sm italic leading-relaxed">"Berbahagialah orang yang lapar dan haus akan kebenaran, karena mereka akan dipuaskan."</p>
+      <p class="text-amber-300 text-xs mt-2 font-bold">— Matius 5:6</p>
+     </div>
+    </div><!-- MATERI TAB -->
+    <div id="tab-materi" class="tab-content hidden">
+     <h2 class="text-2xl font-black mb-5" style="font-family:'Baloo 2',cursive; color:#7c3aed;">📖 Materi Pembelajaran</h2>
+     <div id="materi-list" class="space-y-4"></div>
+    </div><!-- CERITA TAB -->
+    <div id="tab-cerita" class="tab-content hidden">
+     <h2 class="text-2xl font-black mb-5" style="font-family:'Baloo 2',cursive; color:#7c3aed;">📜 Cerita Alkitab tentang Keadilan</h2>
+     <div id="cerita-list" class="space-y-4"></div>
+    </div><!-- KUIS TAB -->
+    <div id="tab-kuis" class="tab-content hidden">
+     <h2 class="text-2xl font-black mb-4" style="font-family:'Baloo 2',cursive; color:#7c3aed;">🧠 Kuis Keadilan</h2>
+     <div id="quiz-area"></div>
+    </div><!-- AKSI TAB -->
+    <div id="tab-aksi" class="tab-content hidden">
+     <h2 class="text-2xl font-black mb-2" style="font-family:'Baloo 2',cursive; color:#7c3aed;">💪 Aksi Nyata Keadilan</h2>
+     <p class="text-sm mb-5" style="color:#6b7280;">Centang aksi yang sudah kamu lakukan minggu ini!</p>
+     <div id="aksi-list" class="space-y-3"></div>
+     <div id="aksi-progress" class="mt-6 rounded-2xl p-5 shadow-lg bg-white">
+      <div class="flex justify-between items-center mb-2"><span class="font-bold text-sm" style="color:#7c3aed;">Progres Aksi Nyata</span> <span id="aksi-count" class="font-bold text-sm" style="color:#10b981;">0/8</span>
+      </div>
+      <div class="w-full h-4 rounded-full" style="background:#e5e7eb;">
+       <div id="aksi-bar" class="h-4 rounded-full progress-fill" style="width:0%; background:linear-gradient(90deg,#10b981,#34d399);"></div>
+      </div>
+      <p id="aksi-msg" class="text-xs mt-2 font-semibold" style="color:#6b7280;">Ayo mulai aksi keadilanmu! 🌱</p>
+     </div>
+    </div>
+   </div><!-- Confetti Container -->
+   <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
+  </div>
+  <script>
+// ---- DATA ----
+const materiData = [
+  {
+    emoji: "⚖️", title: "Apa Itu Keadilan?",
+    color: "linear-gradient(135deg,#8b5cf6,#c4b5fd)",
+    content: `<p class="mb-3">Keadilan adalah <b>memberikan apa yang menjadi hak setiap orang</b>. Dalam iman Katolik, keadilan bukan hanya soal hukum, tapi tentang <b>cinta kasih</b> kepada sesama.</p>
+    <p class="mb-3">🌟 <b>Keadilan menurut Gereja Katolik:</b></p>
+    <ul class="list-disc pl-5 space-y-1 mb-3">
+      <li>Setiap manusia diciptakan <b>sederajat</b> menurut gambar Allah (Kej 1:27)</li>
+      <li>Kita dipanggil untuk <b>membela yang lemah</b> dan tertindas</li>
+      <li>Keadilan dan <b>belas kasih</b> selalu berjalan bersama</li>
+    </ul>
+    <div class="rounded-xl p-3 mt-3" style="background:#f5f3ff;">
+      <p class="text-sm italic">"Keadilan tanpa belas kasih adalah kekejaman; belas kasih tanpa keadilan adalah kelemahan." — Santo Thomas Aquinas</p>
+    </div>`
+  },
+  {
+    emoji: "👥", title: "Keadilan Sosial dalam Ajaran Gereja",
+    color: "linear-gradient(135deg,#f59e0b,#fcd34d)",
+    content: `<p class="mb-3">Ajaran Sosial Gereja mengajarkan <b>7 prinsip penting</b> tentang keadilan:</p>
+    <div class="space-y-2 mb-3">
+      <div class="flex items-start gap-2"><span>1️⃣</span><span><b>Martabat Manusia</b> — Setiap orang berharga di mata Tuhan</span></div>
+      <div class="flex items-start gap-2"><span>2️⃣</span><span><b>Kebaikan Bersama</b> — Kepentingan semua orang, bukan hanya diri sendiri</span></div>
+      <div class="flex items-start gap-2"><span>3️⃣</span><span><b>Pilihan untuk Kaum Miskin</b> — Mendahulukan yang paling membutuhkan</span></div>
+      <div class="flex items-start gap-2"><span>4️⃣</span><span><b>Solidaritas</b> — Kita semua bersaudara</span></div>
+    </div>
+    <div class="rounded-xl p-3" style="background:#fffbeb;">
+      <p class="text-sm">💡 <b>Tahukah kamu?</b> Paus Fransiskus sering mengingatkan kita untuk peduli pada orang miskin dan lingkungan!</p>
+    </div>`
+  },
+  {
+    emoji: "🙏", title: "Yesus Teladan Keadilan",
+    color: "linear-gradient(135deg,#10b981,#6ee7b7)",
+    content: `<p class="mb-3">Yesus Kristus adalah <b>teladan utama keadilan</b>. Dalam kehidupan-Nya, Yesus selalu:</p>
+    <div class="space-y-2 mb-3">
+      <div class="flex items-start gap-2"><span>💚</span><span><b>Membela orang yang dipinggirkan</b> — Yesus makan bersama pemungut cukai dan orang berdosa</span></div>
+      <div class="flex items-start gap-2"><span>💚</span><span><b>Menyembuhkan tanpa pandang bulu</b> — Semua orang berhak mendapat kasih-Nya</span></div>
+      <div class="flex items-start gap-2"><span>💚</span><span><b>Mengajarkan kesetaraan</b> — Perempuan, anak-anak, dan orang asing dihargai</span></div>
+    </div>
+    <div class="rounded-xl p-3" style="background:#ecfdf5;">
+      <p class="text-sm italic">"Apa yang kamu lakukan untuk salah seorang yang paling hina ini, kamu telah melakukannya untuk Aku." — Matius 25:40</p>
+    </div>`
+  },
+  {
+    emoji: "🌍", title: "Menegakkan Keadilan di Kehidupan Sehari-hari",
+    color: "linear-gradient(135deg,#ec4899,#f9a8d4)",
+    content: `<p class="mb-3">Sebagai murid Kristus, kita bisa menegakkan keadilan setiap hari:</p>
+    <div class="space-y-2 mb-3">
+      <div class="flex items-start gap-2"><span>🏫</span><span><b>Di Sekolah:</b> Tidak mem-bully, membela teman yang diejek, bermain adil</span></div>
+      <div class="flex items-start gap-2"><span>🏠</span><span><b>Di Rumah:</b> Berbagi tugas dengan adil, tidak pilih kasih</span></div>
+      <div class="flex items-start gap-2"><span>🌏</span><span><b>Di Lingkungan:</b> Menjaga lingkungan, membantu tetangga yang membutuhkan</span></div>
+      <div class="flex items-start gap-2"><span>⛪</span><span><b>Di Gereja:</b> Ikut kegiatan sosial, berdoa untuk perdamaian</span></div>
+    </div>
+    <div class="rounded-xl p-3" style="background:#fdf2f8;">
+      <p class="text-sm">🌟 <b>Tantangan:</b> Minggu ini, coba lakukan satu aksi keadilan setiap hari!</p>
+    </div>`
+  }
+];
+
+const ceritaData = [
+  {
+    emoji: "👑", title: "Keputusan Bijak Raja Salomo",
+    ref: "1 Raja-Raja 3:16-28",
+    color: "linear-gradient(135deg,#7c3aed,#a78bfa)",
+    story: `Dua orang perempuan datang kepada Raja Salomo. Keduanya mengaku sebagai ibu dari seorang bayi. Salomo berkata, "Belahlah bayi itu menjadi dua!" Ibu yang sesungguhnya berkata, "Jangan! Berikan saja bayi itu kepadanya!" Salomo tahu dialah ibu yang benar, karena <b>cinta sejati rela berkorban demi keadilan</b>.`,
+    lesson: "Keadilan membutuhkan kebijaksanaan dan kasih. Kadang menegakkan keadilan berarti rela berkorban."
+  },
+  {
+    emoji: "🧒", title: "Yesus dan Anak-Anak",
+    ref: "Markus 10:13-16",
+    color: "linear-gradient(135deg,#f59e0b,#fbbf24)",
+    story: `Para murid menghalangi anak-anak yang ingin menemui Yesus. Tetapi Yesus berkata, "Biarkanlah anak-anak itu datang kepada-Ku, jangan menghalangi mereka!" Yesus memeluk dan memberkati mereka. Yesus menunjukkan bahwa <b>setiap orang berharga</b>, termasuk yang dianggap "tidak penting".`,
+    lesson: "Keadilan berarti menghargai setiap orang, tidak peduli usia, status, atau latar belakang."
+  },
+  {
+    emoji: "❤️", title: "Orang Samaria yang Murah Hati",
+    ref: "Lukas 10:25-37",
+    color: "linear-gradient(135deg,#ec4899,#f472b6)",
+    story: `Seorang pria dirampok dan terluka di jalan. Imam dan orang Lewi lewat begitu saja. Tetapi orang Samaria — yang dianggap musuh — justru <b>berhenti, merawat, dan membayar penginapan</b> untuk orang itu. Yesus bertanya, "Siapakah sesama manusia itu?"`,
+    lesson: "Keadilan tidak mengenal batas suku, agama, atau status. Kita dipanggil menolong siapa saja yang membutuhkan."
+  }
+];
+
+const quizData = [
+  {
+    q: "Apa arti keadilan menurut ajaran Katolik?",
+    options: ["Menghukum orang jahat", "Memberikan hak setiap orang dengan kasih", "Menjadi yang paling kuat", "Mementingkan diri sendiri"],
+    answer: 1, explanation: "Keadilan dalam iman Katolik adalah memberikan apa yang menjadi hak setiap orang, disertai dengan belas kasih. ⚖️❤️"
+  },
+  {
+    q: "Siapa yang berkata 'Apa yang kamu lakukan untuk yang paling hina, kamu lakukan untuk-Ku'?",
+    options: ["Paus Fransiskus", "Santo Paulus", "Yesus Kristus", "Raja Salomo"],
+    answer: 2, explanation: "Yesus mengajarkan bahwa melayani orang yang paling membutuhkan sama dengan melayani Dia sendiri (Mat 25:40). 🙏"
+  },
+  {
+    q: "Dalam cerita Orang Samaria yang Murah Hati, siapa yang menolong korban perampokan?",
+    options: ["Imam", "Orang Lewi", "Orang Samaria", "Tentara Romawi"],
+    answer: 2, explanation: "Orang Samaria — yang justru dianggap musuh — menunjukkan kasih dan keadilan sejati dengan menolong tanpa pamrih. ❤️"
+  },
+  {
+    q: "Mana yang merupakan contoh menegakkan keadilan di sekolah?",
+    options: ["Membully teman yang berbeda", "Membela teman yang diejek", "Curang saat ujian", "Mengabaikan teman baru"],
+    answer: 1, explanation: "Membela teman yang diejek adalah aksi keadilan nyata. Yesus mengajarkan kita untuk membela yang lemah! 💪"
+  },
+  {
+    q: "Apa yang diajarkan Raja Salomo tentang keadilan?",
+    options: ["Keadilan butuh kekuatan", "Keadilan butuh kebijaksanaan dan kasih", "Keadilan hanya untuk orang kaya", "Keadilan tidak penting"],
+    answer: 1, explanation: "Salomo menunjukkan bahwa keadilan membutuhkan kebijaksanaan dan kasih yang tulus. 👑"
+  }
+];
+
+const aksiData = [
+  { emoji: "🤝", text: "Membantu teman yang kesulitan belajar" },
+  { emoji: "🛡️", text: "Membela teman yang di-bully atau diejek" },
+  { emoji: "🤲", text: "Berbagi makanan dengan yang tidak punya bekal" },
+  { emoji: "👂", text: "Mendengarkan teman yang sedih tanpa menghakimi" },
+  { emoji: "🌱", text: "Menjaga kebersihan lingkungan sekolah" },
+  { emoji: "🙏", text: "Berdoa untuk perdamaian dunia" },
+  { emoji: "📦", text: "Menyumbangkan barang untuk yang membutuhkan" },
+  { emoji: "😊", text: "Menyapa dan mengajak bermain anak yang sendirian" }
+];
+
+// ---- STATE ----
+let stars = 0;
+let currentQuiz = 0;
+let quizAnswered = new Array(quizData.length).fill(false);
+let quizCorrect = new Array(quizData.length).fill(false);
+let aksiChecked = new Array(aksiData.length).fill(false);
+let openMateri = -1;
+let openCerita = -1;
+
+// ---- ELEMENT SDK ----
+const defaultConfig = {
+  app_title: "Menegakkan Keadilan",
+  welcome_text: "Belajar tentang keadilan dalam terang iman Katolik bersama-sama! 🌟",
+  background_color: "#fef3c7",
+  surface_color: "#ffffff",
+  text_color: "#1e1b4b",
+  primary_color: "#7c3aed",
+  accent_color: "#f59e0b",
+  font_family: "Nunito",
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const c = { ...defaultConfig, ...config };
+  const font = c.font_family || defaultConfig.font_family;
+  const base = c.font_size || defaultConfig.font_size;
+
+  document.getElementById('nav-title').textContent = c.app_title;
+  document.getElementById('nav-title').style.color = c.primary_color;
+  document.getElementById('nav-title').style.fontFamily = `${font}, Baloo 2, cursive`;
+
+  document.getElementById('main-title').textContent = c.app_title;
+  document.getElementById('main-title').style.color = c.primary_color;
+  document.getElementById('main-title').style.fontFamily = `${font}, Baloo 2, cursive`;
+  document.getElementById('main-title').style.fontSize = `${base * 1.9}px`;
+
+  document.getElementById('welcome-msg').textContent = c.welcome_text;
+  document.getElementById('welcome-msg').style.color = c.text_color;
+  document.getElementById('welcome-msg').style.fontSize = `${base}px`;
+
+  document.body.style.fontFamily = `${font}, Nunito, sans-serif`;
+  document.body.style.fontSize = `${base}px`;
+
+  // Tab active color
+  document.querySelectorAll('.tab-btn.active').forEach(b => {
+    b.style.background = c.primary_color;
+  });
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }},
+      { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }},
+      { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }},
+      { get: () => config.primary_color || defaultConfig.primary_color, set: v => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }},
+      { get: () => config.accent_color || defaultConfig.accent_color, set: v => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }}
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }},
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }}
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["app_title", config.app_title || defaultConfig.app_title],
+    ["welcome_text", config.welcome_text || defaultConfig.welcome_text]
+  ])
+});
+
+// ---- TAB SWITCHING ----
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+  document.getElementById('tab-' + tab).classList.remove('hidden');
+
+  const cfg = window.elementSdk.config || defaultConfig;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.style.background = '#fff';
+    b.style.color = '#6b7280';
+  });
+  const activeBtn = document.querySelector(`[data-tab="${tab}"]`);
+  activeBtn.classList.add('active');
+  activeBtn.style.background = cfg.primary_color || defaultConfig.primary_color;
+  activeBtn.style.color = '#fff';
+}
+
+// ---- RENDER MATERI ----
+function renderMateri() {
+  const container = document.getElementById('materi-list');
+  container.innerHTML = materiData.map((m, i) => `
+    <div class="rounded-2xl shadow-lg overflow-hidden card-hover anim-slide" style="animation-delay:${i*0.1}s;">
+      <div onclick="toggleMateri(${i})" class="cursor-pointer p-4 flex items-center justify-between text-white font-bold" style="background:${m.color};">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">${m.emoji}</span>
+          <span class="text-sm">${m.title}</span>
+        </div>
+        <i data-lucide="${openMateri===i?'chevron-up':'chevron-down'}" style="width:20px;height:20px;"></i>
+      </div>
+      <div class="${openMateri===i?'':'hidden'} bg-white p-4 text-sm leading-relaxed" style="color:#374151;" id="materi-body-${i}">
+        ${m.content}
+        <button onclick="earnStar('materi-${i}')" class="mt-3 btn-bounce px-4 py-2 rounded-full text-white text-xs font-bold" style="background:#7c3aed;" id="materi-btn-${i}">
+          ✅ Sudah Paham! (+1 ⭐)
+        </button>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function toggleMateri(i) {
+  openMateri = openMateri === i ? -1 : i;
+  renderMateri();
+}
+
+// ---- RENDER CERITA ----
+function renderCerita() {
+  const container = document.getElementById('cerita-list');
+  container.innerHTML = ceritaData.map((c, i) => `
+    <div class="rounded-2xl shadow-lg overflow-hidden card-hover anim-slide" style="animation-delay:${i*0.1}s;">
+      <div onclick="toggleCerita(${i})" class="cursor-pointer p-4 text-white" style="background:${c.color};">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">${c.emoji}</span>
+            <div>
+              <h3 class="font-bold text-sm">${c.title}</h3>
+              <p class="text-xs opacity-80">${c.ref}</p>
+            </div>
+          </div>
+          <i data-lucide="${openCerita===i?'chevron-up':'chevron-down'}" style="width:20px;height:20px;"></i>
+        </div>
+      </div>
+      <div class="${openCerita===i?'':'hidden'} bg-white p-4 text-sm leading-relaxed" style="color:#374151;">
+        <p class="mb-3">${c.story}</p>
+        <div class="rounded-xl p-3" style="background:#fef3c7;">
+          <p class="text-xs font-bold" style="color:#92400e;">💡 Pelajaran: ${c.lesson}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function toggleCerita(i) {
+  openCerita = openCerita === i ? -1 : i;
+  renderCerita();
+}
+
+// ---- RENDER QUIZ ----
+function renderQuiz() {
+  const area = document.getElementById('quiz-area');
+  const allDone = quizAnswered.every(Boolean);
+
+  if (allDone) {
+    const correct = quizCorrect.filter(Boolean).length;
+    area.innerHTML = `
+      <div class="text-center rounded-2xl p-8 shadow-lg bg-white anim-pop">
+        <div class="text-6xl mb-4">${correct === quizData.length ? '🏆' : correct >= 3 ? '🌟' : '💪'}</div>
+        <h3 class="text-2xl font-black mb-2" style="color:#7c3aed; font-family:'Baloo 2',cursive;">Kuis Selesai!</h3>
+        <p class="text-lg font-bold mb-1" style="color:#374151;">Skor: ${correct}/${quizData.length}</p>
+        <p class="text-sm mb-4" style="color:#6b7280;">${correct === quizData.length ? 'Sempurna! Kamu hebat! 🎉' : correct >= 3 ? 'Bagus sekali! Terus belajar ya!' : 'Jangan menyerah, coba lagi!'}</p>
+        <button onclick="resetQuiz()" class="btn-bounce px-6 py-2 rounded-full text-white font-bold" style="background:#7c3aed;">🔄 Ulangi Kuis</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = quizData[currentQuiz];
+  area.innerHTML = `
+    <div class="bg-white rounded-2xl p-5 shadow-lg anim-pop">
+      <div class="flex justify-between items-center mb-4">
+        <span class="text-xs font-bold px-3 py-1 rounded-full" style="background:#f3e8ff; color:#7c3aed;">Soal ${currentQuiz+1}/${quizData.length}</span>
+        <span class="text-xs font-bold" style="color:#10b981;">✅ ${quizCorrect.filter(Boolean).length} benar</span>
+      </div>
+      <div class="w-full h-2 rounded-full mb-4" style="background:#e5e7eb;">
+        <div class="h-2 rounded-full progress-fill" style="width:${((currentQuiz)/quizData.length)*100}%; background:linear-gradient(90deg,#7c3aed,#a78bfa);"></div>
+      </div>
+      <h3 class="font-bold mb-4" style="color:#1e1b4b;">${q.q}</h3>
+      <div class="space-y-2" id="quiz-options">
+        ${q.options.map((opt, i) => `
+          <div onclick="selectAnswer(${i})" class="quiz-option rounded-xl p-3 flex items-center gap-3 bg-gray-50" id="opt-${i}">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0" style="background:#e5e7eb; color:#374151;">${String.fromCharCode(65+i)}</span>
+            <span class="text-sm font-semibold" style="color:#374151;">${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div id="quiz-feedback" class="hidden mt-4 rounded-xl p-3 text-sm"></div>
+      <div id="quiz-next" class="hidden mt-4 text-right">
+        <button onclick="nextQuiz()" class="btn-bounce px-5 py-2 rounded-full text-white font-bold text-sm" style="background:#7c3aed;">
+          ${currentQuiz < quizData.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil 🏆'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function selectAnswer(i) {
+  if (quizAnswered[currentQuiz]) return;
+  quizAnswered[currentQuiz] = true;
+  const correct = quizData[currentQuiz].answer;
+  quizCorrect[currentQuiz] = i === correct;
+
+  document.querySelectorAll('.quiz-option').forEach((el, idx) => {
+    if (idx === correct) el.classList.add('correct');
+    else if (idx === i && i !== correct) el.classList.add('wrong');
+    el.style.pointerEvents = 'none';
+  });
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.classList.remove('hidden');
+  if (i === correct) {
+    fb.style.background = '#d1fae5';
+    fb.style.color = '#065f46';
+    fb.innerHTML = `✅ <b>Benar!</b> ${quizData[currentQuiz].explanation}`;
+    addStars(1);
+    showConfetti();
+  } else {
+    fb.style.background = '#fee2e2';
+    fb.style.color = '#991b1b';
+    fb.innerHTML = `❌ <b>Belum tepat.</b> ${quizData[currentQuiz].explanation}`;
+  }
+  document.getElementById('quiz-next').classList.remove('hidden');
+}
+
+function nextQuiz() {
+  currentQuiz++;
+  if (currentQuiz >= quizData.length) currentQuiz = quizData.length;
+  renderQuiz();
+}
+
+function resetQuiz() {
+  currentQuiz = 0;
+  quizAnswered = new Array(quizData.length).fill(false);
+  quizCorrect = new Array(quizData.length).fill(false);
+  renderQuiz();
+}
+
+// ---- RENDER AKSI ----
+function renderAksi() {
+  const container = document.getElementById('aksi-list');
+  container.innerHTML = aksiData.map((a, i) => `
+    <div onclick="toggleAksi(${i})" class="card-hover cursor-pointer flex items-center gap-3 rounded-xl p-4 shadow-sm ${aksiChecked[i] ? '' : 'bg-white'}" style="${aksiChecked[i] ? 'background:linear-gradient(135deg,#d1fae5,#ecfdf5);border:2px solid #10b981;' : ''}">
+      <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 text-sm" style="background:${aksiChecked[i] ? '#10b981' : '#e5e7eb'}; color:${aksiChecked[i] ? 'white' : '#9ca3af'};">
+        ${aksiChecked[i] ? '✓' : ''}
+      </div>
+      <span class="text-xl">${a.emoji}</span>
+      <span class="text-sm font-semibold ${aksiChecked[i] ? 'line-through' : ''}" style="color:${aksiChecked[i] ? '#10b981' : '#374151'};">${a.text}</span>
+    </div>
+  `).join('');
+
+  const done = aksiChecked.filter(Boolean).length;
+  document.getElementById('aksi-count').textContent = `${done}/${aksiData.length}`;
+  document.getElementById('aksi-bar').style.width = `${(done/aksiData.length)*100}%`;
+
+  const msgs = [
+    "Ayo mulai aksi keadilanmu! 🌱",
+    "Awal yang baik! Terus semangat! 💪",
+    "Kamu sudah mulai bergerak! 🌟",
+    "Luar biasa! Setengah jalan! ⭐",
+    "Hebat! Teruskan perjuanganmu! 🔥",
+    "Hampir semua! Kamu inspiratif! ✨",
+    "Sedikit lagi, ayo! 🎯",
+    "WOW! Satu langkah lagi! 🏆",
+    "SEMPURNA! Kamu pahlawan keadilan! 🎉🏆⭐"
+  ];
+  document.getElementById('aksi-msg').textContent = msgs[done] || msgs[0];
+}
+
+function toggleAksi(i) {
+  const wasChecked = aksiChecked[i];
+  aksiChecked[i] = !aksiChecked[i];
+  if (!wasChecked) { addStars(1); showConfetti(); }
+  renderAksi();
+}
+
+// ---- STARS & CONFETTI ----
+const earnedStars = new Set();
+function earnStar(id) {
+  if (earnedStars.has(id)) return;
+  earnedStars.add(id);
+  addStars(1);
+  showConfetti();
+  const btn = document.getElementById('materi-btn-' + id.split('-')[1]);
+  if (btn) { btn.textContent = '✅ Sudah dipahami!'; btn.style.background = '#10b981'; btn.disabled = true; }
+}
+
+function addStars(n) {
+  stars += n;
+  document.getElementById('total-stars').textContent = stars;
+}
+
+function showConfetti() {
+  const container = document.getElementById('confetti-container');
+  const colors = ['#7c3aed','#f59e0b','#10b981','#ec4899','#3b82f6','#ef4444'];
+  for (let i = 0; i < 20; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.top = Math.random() * 40 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 2000);
+  }
+}
+
+// ---- INIT ----
+renderMateri();
+renderCerita();
+renderQuiz();
+renderAksi();
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ec77a1dd1614ab9',t:'MTc3NjIxOTY4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
